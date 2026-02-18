@@ -1,23 +1,41 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import ProfileCard from "./components/ProfileCard";
+import "./App.css";
 
 function App() {
+  const profiles = [
+    {
+      id: 1,
+      name: "Ganavi K",
+      role: "Frontend Developer",
+      description: "Passionate about React and UI design."
+    },
+    {
+      id: 2,
+      name: "Rahul Sharma",
+      role: "Backend Developer",
+      description: "Loves Node.js and database design."
+    },
+    {
+      id: 3,
+      name: "Anjali Rao",
+      role: "Full Stack Developer",
+      description: "Enjoys building scalable web apps."
+    }
+  ];
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <h1>Interactive Profile Card System</h1>
+
+      {profiles.map((profile) => (
+        <ProfileCard
+          key={profile.id}
+          name={profile.name}
+          role={profile.role}
+          description={profile.description}
+        />
+      ))}
     </div>
   );
 }
